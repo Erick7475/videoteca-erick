@@ -1,0 +1,549 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mi Videoteca Personal</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    min-height:100vh;
+}
+
+header{
+    text-align:center;
+    padding:60px 20px;
+    background:linear-gradient(135deg,#1e293b,#0f172a);
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+header h1{
+    font-size:3rem;
+    margin-bottom:10px;
+}
+
+header p{
+    color:#94a3b8;
+    margin-bottom:25px;
+}
+
+#buscador{
+    width:min(700px,90%);
+    padding:15px 20px;
+    border:none;
+    border-radius:50px;
+    outline:none;
+    font-size:16px;
+}
+
+.filtros{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    padding:25px;
+}
+
+.filtros button{
+    background:#1e293b;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:30px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.filtros button:hover{
+    background:#2563eb;
+}
+
+.top{
+    max-width:1200px;
+    margin:0 auto;
+    padding:20px;
+}
+
+.top h2{
+    margin-bottom:15px;
+}
+
+#ranking{
+    background:#1e293b;
+    border-radius:15px;
+    padding:20px;
+}
+
+#ranking div{
+    padding:8px 0;
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+#ranking div:last-child{
+    border:none;
+}
+
+.catalogo{
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#1e293b;
+    border-radius:18px;
+    padding:25px;
+    border:1px solid rgba(255,255,255,.05);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.nota{
+    color:#facc15;
+    font-size:18px;
+    margin-bottom:10px;
+    font-weight:bold;
+}
+
+.titulo{
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.estado{
+    color:#22c55e;
+    margin-bottom:15px;
+}
+
+.tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:15px;
+}
+
+.tags span{
+    background:#2563eb;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
+}
+
+.opinion{
+    color:#e2e8f0;
+    line-height:1.7;
+    margin-bottom:15px;
+}
+
+.fecha{
+    color:#94a3b8;
+    font-size:14px;
+}
+
+footer{
+    text-align:center;
+    padding:40px;
+    color:#64748b;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+
+<h1>Mi Videoteca Personal</h1>
+
+<p>Películas, series y anime que he visto y calificado.</p>
+
+<input
+type="text"
+id="buscador"
+placeholder="Buscar por nombre o categoría..."
+>
+
+</header>
+
+<div class="filtros">
+
+<button onclick="filtrar('todos')">Todos</button>
+<button onclick="filtrar('pelicula')">Películas</button>
+<button onclick="filtrar('serie')">Series</button>
+<button onclick="filtrar('anime')">Anime</button>
+<button onclick="ordenarPorNota()">Mejor Valoradas</button>
+
+</div>
+
+<section class="top">
+
+<h2>Ranking</h2>
+
+<div id="ranking"></div>
+
+</section>
+
+<section class="catalogo" id="catalogo">
+
+<!-- RESEÑA 1 -->
+
+<div class="card"
+data-tags="pelicula ciencia ficcion"
+data-rating="10">
+
+<div class="nota">10 / 10</div>
+
+<div class="titulo">Interstellar</div>
+
+<div class="estado">Terminada</div>
+
+<div class="tags">
+<span>Película</span>
+<span>Ciencia Ficción</span>
+</div>
+
+<div class="opinion">
+Una experiencia visual impresionante con una historia emocionante y una banda sonora inolvidable.
+</div>
+
+<div class="fecha">
+Junio 2026
+</div>
+
+</div>
+
+<!-- RESEÑA 2 -->
+
+<div class="card"
+data-tags="anime pelicula romance drama"
+data-rating="9.5">
+
+<div class="nota">9.5 / 10</div>
+
+<div class="titulo">Your Name</div>
+
+<div class="estado">Terminada</div>
+
+<div class="tags">
+<span>Anime</span>
+<span>Película</span>
+<span>Romance</span>
+<span>Drama</span>
+</div>
+
+<div class="opinion">
+Una historia hermosa que combina romance, fantasía y viajes en el tiempo.
+</div>
+
+<div class="fecha">
+Mayo 2026
+</div>
+
+</div>
+
+<!-- RESEÑA 3 -->
+
+<div class="card"
+data-tags="anime serie accion"
+data-rating="9.7">
+
+<div class="nota">9.7 / 10</div>
+
+<div class="titulo">Attack on Titan</div>
+
+<div class="estado">Terminada</div>
+
+<div class="tags">
+<span>Anime</span>
+<span>Serie</span>
+<span>Acción</span>
+</div>
+
+<div class="opinion">
+Una de las historias más impactantes y mejor desarrolladas del anime moderno.
+</div>
+
+<div class="fecha">
+Abril 2026
+</div>
+
+</div>
+
+<div class="card"
+data-tags="serie"
+data-rating="10">
+
+    <div class="nota">10 / 10</div>
+
+    <div class="titulo">Mr. Robot</div>
+
+    <div class="estado">Terminada</div>
+
+    <div class="tags">
+        <span>Serie</span>
+    </div>
+
+    <div class="opinion">
+        Serie muy buena donde se habla de salud mental y con mucho enfoque a la cyberseguridad. Es muy envolvente y mantiene el interés durante toda la historia.
+    </div>
+
+    <div class="fecha">
+        Junio 2026
+    </div>
+
+</div>
+
+<div class="card"
+data-tags="serie"
+data-rating="6.5">
+
+    <div class="nota">6.5 / 10</div>
+
+    <div class="titulo">The Amazing Digital Circus</div>
+
+    <div class="estado">Terminada</div>
+
+    <div class="tags">
+        <span>Serie</span>
+    </div>
+
+    <div class="opinion">
+        Empieza muy bien y termina mal. Me cae mal Jax. Es una serie muy corta que se pasa rápido.
+    </div>
+
+    <div class="fecha">
+        Junio 2026
+    </div>
+
+</div>
+
+<div class="card"
+data-tags="pelicula romance terror"
+data-rating="9">
+
+    <div class="nota">9 / 10</div>
+
+    <div class="titulo">Noche Blancas</div>
+
+    <div class="estado">Terminada</div>
+
+    <div class="tags">
+        <span>Película</span>
+        <span>Romance</span>
+        <span>Terror</span>
+    </div>
+
+    <div class="opinion">
+        Película inspirada en el libro, muy fiel a este mismo, con un giro muy doloroso y triste.
+    </div>
+
+    <div class="fecha">
+        Junio 2026
+    </div>
+
+</div>
+
+<div class="card"
+data-tags="anime serie"
+data-rating="9.5">
+
+    <div class="nota">9.5 / 10</div>
+
+    <div class="titulo">Death Parade</div>
+
+    <div class="estado">Terminada</div>
+
+    <div class="tags">
+        <span>Anime</span>
+        <span>Serie</span>
+    </div>
+
+    <div class="opinion">
+        Anime muy bueno de los mismos creadores de Death Note. Muy entretenido y se siente corto. Muy buena animación.
+    </div>
+
+    <div class="fecha">
+        Junio 2026
+    </div>
+
+</div>
+
+<div class="card"
+data-tags="serie animacion"
+data-rating="7">
+
+    <div class="nota">7 / 10</div>
+
+    <div class="titulo">Inside Job</div>
+
+    <div class="estado">Terminada</div>
+
+    <div class="tags">
+        <span>Serie</span>
+        <span>Animación</span>
+    </div>
+
+    <div class="opinion">
+        Serie original de los creadores de Rick and Morty, fiel a su estilo de mensajes subliminales, muy entretenida.
+    </div>
+
+    <div class="fecha">
+        Junio 2026
+    </div>
+
+</div>
+
+
+
+
+</section>
+
+<footer>
+<h1>Mi Videoteca Personal, forma parte de un proyecto mio de clases donde se utlizan clases para filtrar las peliculas</h1>
+<h3>recomendaciones escribir al privado si estas leyendo esto es pq tienes mi contacto </h3>
+</footer>
+
+<script>
+
+const buscador=document.getElementById("buscador");
+
+buscador.addEventListener("keyup",function(){
+
+    let texto=this.value.toLowerCase();
+
+    document.querySelectorAll(".card").forEach(card=>{
+
+        let contenido=
+        card.querySelector(".titulo").textContent.toLowerCase()
+        +" "+
+        card.dataset.tags.toLowerCase();
+
+        card.style.display=
+        contenido.includes(texto)
+        ? "block"
+        : "none";
+
+    });
+
+});
+
+function filtrar(tipo){
+
+    document.querySelectorAll(".card").forEach(card=>{
+
+        if(tipo==="todos"){
+            card.style.display="block";
+            return;
+        }
+
+        card.style.display=
+        card.dataset.tags.includes(tipo)
+        ? "block"
+        : "none";
+
+    });
+
+}
+
+function ordenarPorNota(){
+
+    const catalogo=document.getElementById("catalogo");
+
+    const cards=[...document.querySelectorAll(".card")];
+
+    cards.sort((a,b)=>
+        parseFloat(b.dataset.rating)-
+        parseFloat(a.dataset.rating)
+    );
+
+    catalogo.innerHTML="";
+
+    cards.forEach(card=>{
+        catalogo.appendChild(card);
+    });
+
+    generarRanking();
+
+}
+
+function generarRanking(){
+
+    const ranking=document.getElementById("ranking");
+
+    const cards=[...document.querySelectorAll(".card")];
+
+    const perfectas=cards.filter(card=>
+        parseFloat(card.dataset.rating)===10
+    );
+
+    ranking.innerHTML="";
+
+    if(perfectas.length>0){
+
+        ranking.innerHTML += `
+            <div style="font-weight:bold;">
+                Obras Perfectas
+            </div>
+        `;
+
+        perfectas.forEach((card,index)=>{
+
+            ranking.innerHTML += `
+                <div>
+                    ${index+1}. ${card.querySelector('.titulo').textContent}
+                </div>
+            `;
+
+        });
+
+    }else{
+
+        cards.sort((a,b)=>
+            parseFloat(b.dataset.rating)-
+            parseFloat(a.dataset.rating)
+        );
+
+        ranking.innerHTML += `
+            <div style="font-weight:bold;">
+                Top 3
+            </div>
+        `;
+
+        cards.slice(0,3).forEach((card,index)=>{
+
+            ranking.innerHTML += `
+                <div>
+                    ${index+1}. ${card.querySelector('.titulo').textContent}
+                    (${card.dataset.rating})
+                </div>
+            `;
+
+        });
+
+    }
+
+}
+
+generarRanking();
+
+</script>
+
+</body>
+</html>
